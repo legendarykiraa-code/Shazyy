@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Birthday Poem for Mini</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: url("mini.jpg") no-repeat center center fixed;
+      background-size: cover;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      padding: 20px;
+      text-shadow: 1px 1px 4px rgba(0,0,0,0.6);
+    }
+
+    #container {
+      width: 90%;
+      max-width: 600px;
+      margin-top: 20px;
+      line-height: 1.6;
+      text-align: center;
+      background: rgba(0, 0, 0, 0.4);
+      padding: 20px;
+      border-radius: 12px;
+      backdrop-filter: blur(6px);
+    }
+
+    .line {
+      opacity: 0;
+      transition: opacity 0.8s ease;
+      margin: 8px 0;
+    }
+
+    .line.visible {
+      opacity: 1;
+    }
+
+    button {
+      background: #ff6699;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    button:hover:enabled {
+      background: #ff4d88;
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+  </style>
+</head>
+<body>
+
+  <button id="showTextBtn">Reveal Poem 💖</button>
+
+  <div id="container"></div>
+
+  <script>
+    const poemLines = [
+      "Forever with you feels like right now",
+      "I don’t care for tomorrow or forever,",
+      "Just hearing the voice of your heart now",
+      "Makes me feel like I'm living in eternity,",
+      "And that’s only through faith.",
+      "",
+      "I get lost in your words,",
+      "I lose the concept of time in your presence.",
+      "Your words come in with a different type of care,",
+      "One that’s as rare as a baby with silver hair.",
+      "",
+      "Your dumb shenanigans, your stupid and sarcastic remark",
+      "They always seem to make me laugh,",
+      "To giggle like a fool.",
+      "Your smile makes the world seem to fade,",
+      "Your beauty makes a full room feel silent and empty.",
+      "",
+      "You radiate and shine through a crowd of millions,",
+      "Each step you take a declaration of gratitude",
+      "To the blessing of life.",
+      "",
+      "Your eyes seem to contain peace and safety,",
+      "Your kind heart carries the good of the world.",
+      "It all makes me grateful",
+      "Grateful to have someone as amazing and wonderful as you in my life.",
+      "",
+      "I’ll never regret meeting and talking to you.",
+      "Happy Birthday, my dearest Mini.",
+      "May I be in your life to see you grow",
+      "For many years to follow",
+      "Under the watchful eye of God.",
+      "",
+      "Inshallah",
+      "May your life be blessed beyond measure,",
+      "Under the will of God.",
+      "Have an amazing day my friend."
+    ];
+
+    const container = document.getElementById('container');
+    const button = document.getElementById('showTextBtn');
+
+    button.addEventListener('click', () => {
+      button.disabled = true;
+      container.innerHTML = ""; 
+      let index = 0;
+
+      const interval = setInterval(() => {
+        if (index < poemLines.length) {
+          const p = document.createElement('p');
+          p.className = 'line';
+          p.textContent = poemLines[index];
+          container.appendChild(p);
+          setTimeout(() => p.classList.add('visible'), 100);
+          index++;
+        } else {
+          clearInterval(interval);
+        }
+      }, 2000);
+    });
+  </script>
+
+</body>
+</html>
